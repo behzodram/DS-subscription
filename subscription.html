@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Connection Monitor</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #020617;
+    font-family: Arial, sans-serif;
+}
+
+/* OFFLINE */
+#offline, #loading {
+    display: none;
+    width: 100%;
+    height: 100%;
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* LOADING SPINNER */
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #334155;
+    border-top: 5px solid #38bdf8;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- OFFLINE -->
+<div id="offline">
+    <h2>📡 Internet yo‘q</h2>
+    <p>Wi-Fi yoki mobil internetni yoqing</p>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="spinner"></div>
+    <h3>Ulanmoqda...</h3>
+</div>
+
+<iframe id="web"></iframe>
+
+<script>
+const TARGET_URL = "https://behzodram.github.io/subscription/"; // 🔁 URL shu yerga
+
+const offline = document.getElementById("offline");
+const loading = document.getElementById("loading");
+const web = document.getElementById("web");
+
+function showOffline() {
+    offline.style.display = "flex";
+    loading.style.display = "none";
+    web.style.display = "none";
+}
+
+function showLoading() {
+    offline.style.display = "none";
+    loading.style.display = "flex";
+    web.style.display = "none";
+}
+
+function showWeb() {
+    offline.style.display = "none";
+    loading.style.display = "none";
+    web.style.display = "block";
+}
+
+function loadPage() {
+    if (!navigator.onLine) {
+        showOffline();
+        return;
+    }
+
+    showLoading();
+    web.src = TARGET_URL;
+}
+
+web.onload = function () {
+    showWeb();
+};
+
+window.addEventListener("online", loadPage);
+window.addEventListener("offline", showOffline);
+
+// initial check
+loadPage();
+</script>
+
+</body>
+</html>
